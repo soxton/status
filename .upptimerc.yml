@@ -549,7 +549,17 @@ status-website:
         return wrap;
       }
 
+      function cleanBanner() {
+        var banner = document.querySelector("main > article:not(.link)");
+        if (!banner) return;
+        var node = banner.firstChild;
+        if (node && node.nodeType === 3 && /^\s*\u2705/.test(node.nodeValue)) {
+          node.nodeValue = node.nodeValue.replace(/^\s*\u2705[\s\u00a0]*/, "");
+        }
+      }
+
       function paint() {
+        cleanBanner();
         if (!summary) return;
         var rows = document.querySelectorAll("section.live-status article.link");
         for (var r = 0; r < rows.length; r++) {
